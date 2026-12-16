@@ -1,0 +1,174 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.4.2, pluggy-1.7.0
+rootdir: /mnt/c/f.csa313/lab13/starter
+configfile: pyproject.toml
+plugins: hypothesis-6.170.36, platformdirs-4.15.1, cov-7.1.0
+collected 342 items
+
+tests_ai2/test_calc.py ................................................. [ 14%]
+....................................FFFF................................ [ 35%]
+........................................................................ [ 56%]
+........................................................................ [ 77%]
+........................................................................ [ 98%]
+.....                                                                    [100%]
+
+=================================== FAILURES ===================================
+_______________ test_total_score_out_of_range_raises[lab-40.01] ________________
+
+field = 'lab', bad_value = 40.01
+
+    @pytest.mark.parametrize(
+        "field, bad_value",
+        [
+            ("att", -1),
+            ("att", -0.01),
+            ("att", 10.01),
+            ("att", 11),
+            ("lab", -1),
+            ("lab", -0.01),
+            ("lab", 40.01),
+            ("lab", 41),
+            ("lab", 45),
+            ("lab", 50),
+            ("quiz1", -1),
+            ("quiz1", 10.01),
+            ("quiz1", 11),
+            ("quiz2", -1),
+            ("quiz2", 10.01),
+            ("quiz2", 11),
+            ("exam", -1),
+            ("exam", -0.01),
+            ("exam", 30.01),
+            ("exam", 31),
+        ],
+    )
+    def test_total_score_out_of_range_raises(field, bad_value):
+        args = {**_VALID, field: bad_value}
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai2/test_calc.py:413: Failed
+_________________ test_total_score_out_of_range_raises[lab-41] _________________
+
+field = 'lab', bad_value = 41
+
+    @pytest.mark.parametrize(
+        "field, bad_value",
+        [
+            ("att", -1),
+            ("att", -0.01),
+            ("att", 10.01),
+            ("att", 11),
+            ("lab", -1),
+            ("lab", -0.01),
+            ("lab", 40.01),
+            ("lab", 41),
+            ("lab", 45),
+            ("lab", 50),
+            ("quiz1", -1),
+            ("quiz1", 10.01),
+            ("quiz1", 11),
+            ("quiz2", -1),
+            ("quiz2", 10.01),
+            ("quiz2", 11),
+            ("exam", -1),
+            ("exam", -0.01),
+            ("exam", 30.01),
+            ("exam", 31),
+        ],
+    )
+    def test_total_score_out_of_range_raises(field, bad_value):
+        args = {**_VALID, field: bad_value}
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai2/test_calc.py:413: Failed
+_________________ test_total_score_out_of_range_raises[lab-45] _________________
+
+field = 'lab', bad_value = 45
+
+    @pytest.mark.parametrize(
+        "field, bad_value",
+        [
+            ("att", -1),
+            ("att", -0.01),
+            ("att", 10.01),
+            ("att", 11),
+            ("lab", -1),
+            ("lab", -0.01),
+            ("lab", 40.01),
+            ("lab", 41),
+            ("lab", 45),
+            ("lab", 50),
+            ("quiz1", -1),
+            ("quiz1", 10.01),
+            ("quiz1", 11),
+            ("quiz2", -1),
+            ("quiz2", 10.01),
+            ("quiz2", 11),
+            ("exam", -1),
+            ("exam", -0.01),
+            ("exam", 30.01),
+            ("exam", 31),
+        ],
+    )
+    def test_total_score_out_of_range_raises(field, bad_value):
+        args = {**_VALID, field: bad_value}
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai2/test_calc.py:413: Failed
+_________________ test_total_score_out_of_range_raises[lab-50] _________________
+
+field = 'lab', bad_value = 50
+
+    @pytest.mark.parametrize(
+        "field, bad_value",
+        [
+            ("att", -1),
+            ("att", -0.01),
+            ("att", 10.01),
+            ("att", 11),
+            ("lab", -1),
+            ("lab", -0.01),
+            ("lab", 40.01),
+            ("lab", 41),
+            ("lab", 45),
+            ("lab", 50),
+            ("quiz1", -1),
+            ("quiz1", 10.01),
+            ("quiz1", 11),
+            ("quiz2", -1),
+            ("quiz2", 10.01),
+            ("quiz2", 11),
+            ("exam", -1),
+            ("exam", -0.01),
+            ("exam", 30.01),
+            ("exam", 31),
+        ],
+    )
+    def test_total_score_out_of_range_raises(field, bad_value):
+        args = {**_VALID, field: bad_value}
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai2/test_calc.py:413: Failed
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.16-final-0 _______________
+
+Name      Stmts   Miss Branch BrPart  Cover   Missing
+-----------------------------------------------------
+calc.py      39      0     30      0   100%
+-----------------------------------------------------
+TOTAL        39      0     30      0   100%
+Coverage JSON written to file results/cov-ai2-before.json
+=========================== short test summary info ============================
+FAILED tests_ai2/test_calc.py::test_total_score_out_of_range_raises[lab-40.01]
+FAILED tests_ai2/test_calc.py::test_total_score_out_of_range_raises[lab-41]
+FAILED tests_ai2/test_calc.py::test_total_score_out_of_range_raises[lab-45]
+FAILED tests_ai2/test_calc.py::test_total_score_out_of_range_raises[lab-50]
+======================== 4 failed, 338 passed in 3.53s =========================
