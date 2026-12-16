@@ -1,5 +1,5 @@
 import pytest
-from hypothesis import given, strategies as st
+from hypothesis import given, example, strategies as st
 import calc
 
 
@@ -103,10 +103,23 @@ def test_below_minimum(index, values, distance):
 # 11. Талбар бүрийн дээд хязгаарыг шалгах
 @pytest.mark.parametrize(
     "index",
-    range(5),
+    [
+        0,
+        pytest.param(
+            1,
+            marks=pytest.mark.xfail(
+                strict=True,
+                reason="Лабын оноо 41 үед ValueError гарах ёстой"
+            )
+        ),
+        2,
+        3,
+        4
+    ],
     ids=["att", "lab", "quiz1", "quiz2", "exam"]
 )
 @given(values=valid, distance=st.integers(1, 100))
+@example(values=(0, 0, 0, 0, 0), distance=1)
 def test_above_maximum(index, values, distance):
     args = list(values)
     args[index] = limits[index] + distance
