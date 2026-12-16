@@ -1,0 +1,54 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.4.2, pluggy-1.7.0
+rootdir: /mnt/c/f.csa313/lab13/starter
+configfile: pyproject.toml
+plugins: hypothesis-6.170.36, platformdirs-4.15.1, cov-7.1.0
+collected 19 items
+
+tests_hypothesis/test_properties.py ...............F...                  [100%]
+
+=================================== FAILURES ===================================
+___________________________ test_above_maximum[lab] ____________________________
+
+index = 1
+
+    @pytest.mark.parametrize(
+>       "index",
+                 
+        range(5),
+        ids=["att", "lab", "quiz1", "quiz2", "exam"]
+    )
+
+tests_hypothesis/test_properties.py:105: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+index = 1, values = (0, 0, 0, 0, 0), distance = 1
+
+    @pytest.mark.parametrize(
+        "index",
+        range(5),
+        ids=["att", "lab", "quiz1", "quiz2", "exam"]
+    )
+    @given(values=valid, distance=st.integers(1, 100))
+    def test_above_maximum(index, values, distance):
+        args = list(values)
+        args[index] = limits[index] + distance
+    
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+E       Failing test case: test_above_maximum(
+E           index=1,
+E           values=(0, 0, 0, 0, 0),  # or any other generated value
+E           distance=1,
+E       )
+E       Explanation:
+E           These lines were always and only run by failing test cases:
+E               /mnt/c/f.csa313/lab13/starter/calc.py:64
+
+tests_hypothesis/test_properties.py:114: Failed
+================================== Hypothesis ==================================
+`git apply .hypothesis/patches/2026-12-17--09037bec.patch` to add failing test cases to your code.
+=========================== short test summary info ============================
+FAILED tests_hypothesis/test_properties.py::test_above_maximum[lab] - Failed:...
+========================= 1 failed, 18 passed in 7.37s =========================
